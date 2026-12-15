@@ -1,6 +1,6 @@
-# Computer Use Agent — Claude Sees Your Screen and Drives the Mouse
+# Computer Use Agent — Sandboxed desktop interaction
 
-> **A minimal, production-shape harness around Anthropic's `computer-use-2024-10-22` beta: Streamlit UI, screenshot → Claude → tool_use → dispatch loop, image pruning to stay under the context window, prompt caching to keep the bill flat, and a Docker + VNC sandbox so it can't nuke your real desktop.**
+> **An experimental harness around Anthropic's `computer-use-2024-10-22` beta: Streamlit UI, screenshot → Claude → tool_use → dispatch loop, image pruning to stay under the context window, prompt caching to keep the bill flat, and a Docker + VNC sandbox to reduce exposure of the host desktop; isolation is not a guarantee.**
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/Danush-Aries/computer-use-agent/ci.yml?branch=main&style=flat-square" alt="build">
@@ -10,11 +10,11 @@
   <img src="https://img.shields.io/badge/Claude-Sonnet%204.6-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="claude">
 </p>
 
-## Why this exists
+## Overview
 
 Anthropic shipped `computer-use` and every demo I found either (a) drove the host machine with zero isolation (goodbye, browser tabs) or (b) buried the loop in 2000 lines of framework code. This repo is the smallest useful thing: one Streamlit UI, one agent loop, one Docker sandbox with Xvfb + x11vnc + Firefox ESR that you can watch over VNC on `localhost:5900`. Every action lands in `trajectory.json` so you can replay a session, and image pruning + prompt caching keep long tasks under the context window and under budget.
 
-## Try it in 60 seconds — Docker sandbox (recommended)
+## Quickstart — Docker sandbox (recommended)
 
 ```bash
 git clone https://github.com/Danush-Aries/computer-use-agent.git
